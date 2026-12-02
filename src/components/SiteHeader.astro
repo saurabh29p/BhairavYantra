@@ -2,6 +2,7 @@
 import { NAV, UTILITY } from '../data/nav';
 import { SITE, UI } from '../i18n/ui';
 import Bi from './Bi.astro';
+import LangToggle from './LangToggle.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
 const path = Astro.url.pathname;
@@ -11,8 +12,15 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
   <a class="skip-link" href="#main"><Bi label={UI.skip} /></a>
   <div class="container container--wide site-header__bar">
     <a class="brand" href="/" aria-current={path === '/' ? 'page' : undefined}>
-      <span lang="hi" class="brand__hi">{SITE.hi}</span>
-      <span lang="en" class="brand__en">{SITE.en}</span>
+      <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <circle cx="20" cy="20" r="18" />
+        <circle cx="20" cy="20" r="14.5" />
+        <circle class="brand__bindu" cx="20" cy="20" r="3" />
+      </svg>
+      <span class="brand__text">
+        <span lang="hi" class="brand__hi">{SITE.hi}</span>
+        <span lang="en" class="brand__en">{SITE.en}</span>
+      </span>
     </a>
     <div class="site-header__tools">
       <ul class="utility" role="list">
@@ -24,6 +32,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
           </li>
         ))}
       </ul>
+      <LangToggle />
       <ThemeToggle />
     </div>
   </div>
@@ -38,11 +47,12 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
       ))}
     </ul>
   </nav>
+  <div class="gold-band" aria-hidden="true"></div>
 </header>
 
 <style>
   .site-header {
-    border-bottom: 1px solid var(--rule);
+    background: var(--header-bg);
   }
   .site-header__bar {
     display: flex;
@@ -54,10 +64,28 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
   }
   .brand {
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
     color: var(--ink);
     text-decoration: none;
     line-height: 1.2;
+  }
+  .brand__text {
+    display: flex;
+    flex-direction: column;
+  }
+  /* A plain gold circle with a bindu: not a yantra (docs/03-visual-design.md §10.4). */
+  .brand__mark {
+    width: 2.6rem;
+    height: 2.6rem;
+    flex: none;
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 1.2;
+  }
+  .brand__bindu {
+    fill: var(--sindura);
+    stroke: none;
   }
   .brand__hi {
     font-size: 1.5rem;
@@ -110,7 +138,9 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
     font-size: 0.92rem;
     line-height: 1.6;
   }
-  .primary-nav a:hover,
+  .primary-nav a:hover {
+    border-bottom-color: var(--gold);
+  }
   .primary-nav a[aria-current='page'] {
     border-bottom-color: var(--sindura);
   }

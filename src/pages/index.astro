@@ -50,7 +50,7 @@ const counts: Record<string, number> = {
           {item.href in counts && <span class="muted"> ({counts[item.href]})</span>}
           {item.children && (
             <span class="muted">
-              {' '}— {item.children.map((c, i) => <>{i > 0 && ', '}<a href={c.href}>{c.label.en}</a></>)}
+              {' '}— {item.children.map((c, i) => <>{i > 0 && ', '}<a href={c.href}><Bi label={c.label} /></a></>)}
             </span>
           )}
         </li>

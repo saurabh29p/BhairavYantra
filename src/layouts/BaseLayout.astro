@@ -32,15 +32,24 @@ const fullTitle = isHome
     {description && <meta name="description" content={description} />}
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f3f0ea" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0b0e17" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0d0b09" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script is:inline>
-      // Apply a stored theme before first paint. Storage may be unavailable (private mode).
-      try {
-        const t = localStorage.getItem('theme');
-        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
-      } catch {}
+      // Apply theme and interface language before first paint. Storage may be unavailable
+      // (private mode). Defaults: dark (the black-and-gold theme); Hindi if the browser asks
+      // for Hindi, otherwise English.
+      (function () {
+        const root = document.documentElement;
+        let t = null;
+        let l = null;
+        try {
+          t = localStorage.getItem('theme');
+          l = localStorage.getItem('lang');
+        } catch {}
+        root.dataset.theme = t === 'light' || t === 'dark' ? t : 'dark';
+        if (l !== 'hi' && l !== 'en') l = /^hi\b/i.test(navigator.language || '') ? 'hi' : 'en';
+        root.dataset.lang = l;
+      })();
     </script>
   </head>
   <body>

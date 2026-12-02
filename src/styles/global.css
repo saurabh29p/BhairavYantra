@@ -191,12 +191,16 @@ main {
   font-size: 1.15rem;
 }
 
-/* Section divider: a single thin gold line (no ornament yet). */
+/* Section divider: a thin gold line with a bindu at its centre. */
 .divider {
   border: 0;
-  border-top: 1px solid var(--gold);
-  width: 4rem;
+  width: 6rem;
+  height: 7px;
   margin: var(--space-6) 0;
+  background:
+    radial-gradient(circle, var(--gold) 2.4px, transparent 2.9px) center / 7px 7px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) left center / calc(50% - 7px) 1px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) right center / calc(50% - 7px) 1px no-repeat;
 }
 
 /* Lists of entries and links. */
@@ -265,4 +269,60 @@ main {
   font-size: 0.8rem;
   color: var(--ink-muted);
   margin-inline-end: var(--space-2);
+}
+
+/* ---------- Interface language (LangToggle, concept §9) ---------- */
+/* Interface label pairs (.bi) show only the chosen language. Content pairs (passages,
+   summaries, notes) are never hidden: LangToggle only changes their order. Without
+   JavaScript there is no data-lang, so both languages show. A label that exists in one
+   language only (no Hindi yet) keeps showing in that language. */
+html[data-lang='hi'] .bi:has(> [lang='hi']) > [lang='en'],
+html[data-lang='en'] .bi:has(> [lang='en']) > [lang='hi'],
+html[data-lang] .bi > .bi__sep {
+  display: none !important;
+}
+
+/* ---------- Bhairava theme: light and ornament ---------- */
+/* A dīpa-like warm light at the top of every page (§2, §5); no smoke, flames or texture. */
+body {
+  background-image: radial-gradient(ellipse 70rem 32rem at 50% -6rem, var(--glow), transparent 70%);
+  background-repeat: no-repeat;
+}
+
+/* Ornament band under the header and over the footer: a row of hanging gold loops with a
+   bindu in each, like the ring of loops on a carved mask (§7: simple line SVG, gold, sparing).
+   Drawn as a CSS mask so it takes the theme's --gold. */
+.gold-band {
+  height: 14px;
+  background-color: var(--gold);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M0 1.5H28' stroke='%23000' stroke-width='1'/%3E%3Cpath d='M0 4H28' stroke='%23000' stroke-width='0.6'/%3E%3Cpath d='M8 4a6 6 0 0 0 12 0' fill='none' stroke='%23000' stroke-width='1'/%3E%3Ccircle cx='14' cy='8.2' r='1.4' fill='%23000'/%3E%3Ccircle cx='0' cy='5.6' r='0.9' fill='%23000'/%3E%3Ccircle cx='28' cy='5.6' r='0.9' fill='%23000'/%3E%3C/svg%3E")
+    0 0 / 28px 14px repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M0 1.5H28' stroke='%23000' stroke-width='1'/%3E%3Cpath d='M0 4H28' stroke='%23000' stroke-width='0.6'/%3E%3Cpath d='M8 4a6 6 0 0 0 12 0' fill='none' stroke='%23000' stroke-width='1'/%3E%3Ccircle cx='14' cy='8.2' r='1.4' fill='%23000'/%3E%3Ccircle cx='0' cy='5.6' r='0.9' fill='%23000'/%3E%3Ccircle cx='28' cy='5.6' r='0.9' fill='%23000'/%3E%3C/svg%3E")
+    0 0 / 28px 14px repeat-x;
+}
+.gold-band--flip {
+  transform: scaleY(-1);
+}
+
+/* Section headings carry a small gold bindu-and-line mark beneath (§7: bindu as section mark). */
+main h2 {
+  position: relative;
+  padding-bottom: var(--space-3);
+}
+main h2::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 0;
+  width: 4.5rem;
+  height: 7px;
+  background:
+    radial-gradient(circle, var(--gold) 2.4px, transparent 2.9px) center / 7px 7px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) left center / calc(50% - 7px) 1px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) right center / calc(50% - 7px) 1px no-repeat;
+}
+main .map h2::after,
+main .hero h2::after {
+  inset-inline: 0;
+  margin-inline: auto;
 }

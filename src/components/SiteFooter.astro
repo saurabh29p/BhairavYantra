@@ -4,6 +4,7 @@ import { SITE, UI } from '../i18n/ui';
 import Bi from './Bi.astro';
 ---
 <footer class="site-footer">
+  <div class="gold-band gold-band--flip" aria-hidden="true"></div>
   <div class="container container--wide">
     <p class="footer-grades">
       <a href="/sources/#grades"><Bi label={UI.grades} /></a>:{' '}
@@ -40,9 +41,12 @@ import Bi from './Bi.astro';
 
 <style>
   .site-footer {
-    border-top: 1px solid var(--gold);
-    padding-block: var(--space-6) var(--space-8);
+    background: var(--header-bg);
+    padding-block: 0 var(--space-8);
     font-size: 0.95rem;
+  }
+  .footer-grades {
+    margin-top: var(--space-6);
   }
   .footer-grades .sep {
     color: var(--rule);

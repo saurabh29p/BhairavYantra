@@ -1,14 +1,16 @@
 ---
 /**
- * Light/dark switch. Without a stored choice the site follows the system setting; the choice
+ * Light/dark switch. Without a stored choice the site opens in dark (the black-and-gold
+ * Bhairava theme, owner's request 2026-12-02; BaseLayout sets it before first paint); the choice
  * is kept in this browser only (localStorage), guarded so private modes still work.
  */
 import { UI } from '../i18n/ui';
+import Bi from './Bi.astro';
 ---
 <button type="button" class="theme-toggle" data-theme-toggle>
   <span class="visually-hidden">Switch colour theme to: </span>
-  <span data-when="dark"><span lang="en">{UI.themeLight.en}</span> · <span lang="hi">{UI.themeLight.hi}</span></span>
-  <span data-when="light"><span lang="en">{UI.themeDark.en}</span> · <span lang="hi">{UI.themeDark.hi}</span></span>
+  <span data-when="dark"><Bi label={UI.themeLight} /></span>
+  <span data-when="light"><Bi label={UI.themeDark} /></span>
 </button>
 
 <script>
@@ -44,7 +46,7 @@ import { UI } from '../i18n/ui';
     font-size: 0.9rem;
     color: var(--ink);
     background: transparent;
-    border: 1px solid var(--rule);
+    border: 1px solid var(--gold);
     border-radius: var(--radius);
     padding: var(--space-1) var(--space-3);
     min-height: 2.5rem;

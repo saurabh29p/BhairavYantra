@@ -73,8 +73,8 @@ reader walks through how the form was imagined across centuries and regions.
 
 | Token | Use | Note |
 |---|---|---|
-| `--bg-night` | Dark mode background | Deep blue-black, not pure black (#0B0E17 range) |
-| `--bg-ash` | Light mode background | Warm ash/bhasma off-white, not stark white |
+| `--bg-night` | Dark mode background | Warm mask-black, not pure black (#0D0B09); was blue-black until 2026-12-02 (§11) |
+| `--bg-ash` | Light mode background | Warm sandstone beige (#EFE6D5), not stark white |
 | `--ink` | Body text | High contrast on both backgrounds (WCAG AA minimum) |
 | `--sindura` | The single accent: links, active slot, focus | Vermilion; used sparingly |
 | `--gold` | Yantra lines, image frames, dividers only | Never for body text; never gradients that look "bling" |
@@ -139,3 +139,17 @@ it leaves a visible placeholder until the owner supplies it.
    drawn until that source is in `research/`; until then, use a plain single gold circle and
    do not call it a yantra. Current status: `research/21-yantra-source-status.md` (not yet
    sourced).
+
+## 11. Bhairava theme and language switch (owner's request, 2026-12-02) / भैरव थीम और भाषा
+
+1. **Theme:** inspired by a carved black Bhairava mask with gold ornament, resting on warm
+   beige (the owner's reference photo; the photo itself is not a site asset). Dark mode is
+   mask-black with gold lines and is the **default** when a visitor has made no choice;
+   light mode is the sandstone beige. The rules above still hold: gold only for lines,
+   frames and ornament (never text), one vermilion accent, no flames, smoke or skulls.
+2. **Ornament:** a gold band of hanging loops with a bindu in each, under the header and over
+   the footer; a bindu-and-line mark under section headings and in `.divider`; a plain gold
+   circle with a bindu beside the site name (not a yantra, §10.4).
+3. **Language switch (हिंदी / English) in the header:** sets the language of the interface
+   (menus, buttons, labels) and which language comes first in parallel EN/HI text. It never
+   hides content (concept §9). Without a stored choice it follows the browser language.
