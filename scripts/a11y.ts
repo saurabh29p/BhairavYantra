@@ -29,11 +29,20 @@ for (const dir of dirs) {
   try {
     for (const vp of VIEWPORTS) {
       for (const scheme of SCHEMES) {
+        // Hindi interface with light, English with dark, so both languages are checked.
+        const lang = scheme === 'light' ? 'hi' : 'en';
         const context = await browser.newContext({
           viewport: { width: vp.width, height: vp.height },
           colorScheme: scheme,
           reducedMotion: 'reduce',
         });
+        // The site opens in dark by default; store the choice so each scheme is really tested.
+        await context.addInitScript(({ t, l }) => {
+          try {
+            localStorage.setItem('theme', t);
+            localStorage.setItem('lang', l);
+          } catch {}
+        }, { t: scheme, l: lang });
         const page = await context.newPage();
         for (const p of pagesIn(dir)) {
           await page.goto(url + p, { waitUntil: 'load' });
@@ -44,7 +53,7 @@ for (const dir of dirs) {
           runs++;
           for (const v of result.violations) {
             violations++;
-            console.error(`  ✗ ${dir}${p} [${vp.name}, ${scheme}] ${v.id}: ${v.help}`);
+            console.error(`  ✗ ${dir}${p} [${vp.name}, ${scheme}, ${lang}] ${v.id}: ${v.help}`);
             for (const n of v.nodes.slice(0, 3)) console.error(`      ${n.target.join(' ')} — ${n.failureSummary?.split('\n')[1]?.trim() ?? ''}`);
           }
           // No horizontal scrolling at phone width.

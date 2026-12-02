@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import Bi from '../../components/Bi.astro';
 import CitationList from '../../components/CitationList.astro';
 import CitationText from '../../components/CitationText.astro';
 import PageHeading from '../../components/PageHeading.astro';
@@ -36,5 +37,5 @@ const c = entry.data;
       <ul>{c.pages_affected.map((p) => <li><a href={p}>{p}</a></li>)}</ul>
     </>
   )}
-  <p><a href="/claims/">{UI.claims.en}</a></p>
+  <p><a href="/claims/"><Bi label={UI.claims} /></a></p>
 </BaseLayout>

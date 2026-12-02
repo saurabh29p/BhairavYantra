@@ -3,7 +3,7 @@
  *
  * Usage: npm run screenshots -- <build dir> <out dir> /path/ [/path/ ...]
  * e.g.   npm run screenshots -- dist docs/screenshots/phase-0 / /devata/
- * Set CHROMIUM_PATH to use a preinstalled Chromium.
+ * Set CHROMIUM_PATH to use a preinstalled Chromium; LANG_UI=hi for the Hindi interface.
  */
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
@@ -39,6 +39,13 @@ for (const vp of VIEWPORTS) {
       colorScheme: scheme,
       reducedMotion: 'reduce',
     });
+    // The site opens in dark by default; store the choice so the light shot is light.
+    await context.addInitScript(({ t, l }) => {
+      try {
+        localStorage.setItem('theme', t);
+        localStorage.setItem('lang', l);
+      } catch {}
+    }, { t: scheme, l: process.env.LANG_UI === 'hi' ? 'hi' : 'en' });
     const page = await context.newPage();
     for (const p of paths) {
       await page.goto(url + p, { waitUntil: 'networkidle' });

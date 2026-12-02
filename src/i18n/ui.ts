@@ -46,6 +46,9 @@ export const UI = {
   ourRendering: { en: 'Our rendering', hi: 'हमारा अनुवाद' },
   themeDark: { en: 'Dark', hi: 'गहरा' },
   themeLight: { en: 'Light', hi: 'हल्का' },
+  language: { en: 'Language', hi: 'भाषा' },
+  langHi: { en: 'Hindi', hi: 'हिंदी' },
+  langEn: { en: 'English', hi: 'अंग्रेज़ी' },
 } as const satisfies Record<string, Label>;
 
 /** Text-status labels, concept §5 (both languages from the concept table). */

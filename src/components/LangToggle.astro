@@ -1,0 +1,98 @@
+---
+/**
+ * Hindi / English switch (concept §9): sets which language the interface (menus, buttons,
+ * labels) uses and which language comes first in parallel EN/HI text. It never hides content:
+ * both languages of a passage, summary or note stay on the page, only their order changes.
+ *
+ * The choice is kept in this browser only (localStorage). Without a stored choice the site
+ * follows the browser language (Hindi for hi-*, otherwise English); BaseLayout applies it
+ * before first paint. Without JavaScript, both languages show everywhere, as before.
+ */
+import { UI } from '../i18n/ui';
+---
+<div class="lang-toggle" role="group" aria-label={`${UI.language.en} / ${UI.language.hi}`}>
+  <button type="button" data-set-lang="hi" lang="hi" aria-pressed="false">{UI.langHi.hi}</button>
+  <button type="button" data-set-lang="en" lang="en" aria-pressed="false">{UI.langEn.en}</button>
+</div>
+
+<script>
+  type Lang = 'hi' | 'en';
+  const root = document.documentElement;
+
+  /**
+   * Adjacent EN/HI pairs outside interface labels (.bi): e.g. <p lang="en"> followed by
+   * <p lang="hi">. Collected once, in their source order, so the order can be swapped and
+   * restored without losing track of them.
+   */
+  const pairs: [Element, Element][] = [];
+  document.querySelectorAll('[lang="en"]').forEach((en) => {
+    const hi = en.nextElementSibling;
+    if (hi?.getAttribute('lang') !== 'hi') return;
+    if (en.closest('.bi, .lang-toggle, .brand, svg')) return;
+    // Only pairs separated by whitespace alone; "A · B" keeps its order.
+    for (let n = en.nextSibling; n && n !== hi; n = n.nextSibling) {
+      if (n.nodeType !== Node.TEXT_NODE || n.textContent?.trim()) return;
+    }
+    pairs.push([en, hi]);
+  });
+
+  function apply(lang: Lang) {
+    root.dataset.lang = lang;
+    for (const [en, hi] of pairs) {
+      const [want, other] = lang === 'hi' ? [hi, en] : [en, hi];
+      if (other.nextElementSibling !== want) continue; // already in order
+      // other, (whitespace), want  →  want, (whitespace), other
+      const gap = other.nextSibling === want ? null : other.nextSibling;
+      other.before(want);
+      if (gap) other.before(gap);
+    }
+    document.querySelectorAll<HTMLButtonElement>('[data-set-lang]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.setLang === lang));
+    });
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-set-lang]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const lang = b.dataset.setLang as Lang;
+      try {
+        localStorage.setItem('lang', lang);
+      } catch {
+        /* storage unavailable: the choice lasts for this page only */
+      }
+      apply(lang);
+    }),
+  );
+  apply(root.dataset.lang === 'hi' ? 'hi' : 'en');
+</script>
+
+<style>
+  .lang-toggle {
+    display: inline-flex;
+    border: 1px solid var(--gold);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  button {
+    font: inherit;
+    font-size: 0.9rem;
+    line-height: 1.2;
+    color: var(--ink);
+    background: transparent;
+    border: 0;
+    padding: var(--space-1) var(--space-3);
+    min-height: 2.5rem;
+    min-width: 2.75rem;
+    cursor: pointer;
+  }
+  button + button {
+    border-inline-start: 1px solid var(--gold);
+  }
+  button:hover {
+    background: var(--surface);
+  }
+  button[aria-pressed='true'] {
+    background: var(--toggle-on-bg);
+    color: var(--toggle-on-ink);
+    font-weight: 600;
+  }
+</style>
